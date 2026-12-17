@@ -1,0 +1,87 @@
+{
+  "best_model": "Ridge",
+  "selection_rule": "lowest test RMSE in dollars, after cross-validation comparison",
+  "n_train": 2340,
+  "n_test": 585,
+  "target_transform": "log1p(SalePrice)",
+  "test": {
+    "mae": 11510.245491534972,
+    "rmse": 17022.750365432923,
+    "r2": 0.959243137453936
+  },
+  "cv_table": [
+    {
+      "model": "Ridge",
+      "cv_rmse_log": 0.1223,
+      "cv_r2_log": 0.9078,
+      "test_mae": 11510.2455,
+      "test_rmse": 17022.7504,
+      "test_r2": 0.9592
+    },
+    {
+      "model": "Linear Regression",
+      "cv_rmse_log": 0.1342,
+      "cv_r2_log": 0.8889,
+      "test_mae": 12015.0907,
+      "test_rmse": 17621.7978,
+      "test_r2": 0.9563
+    },
+    {
+      "model": "Lasso",
+      "cv_rmse_log": 0.1222,
+      "cv_r2_log": 0.908,
+      "test_mae": 12007.235,
+      "test_rmse": 18103.5961,
+      "test_r2": 0.9539
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_rmse_log": 0.1287,
+      "cv_r2_log": 0.8981,
+      "test_mae": 12715.7663,
+      "test_rmse": 20744.2449,
+      "test_r2": 0.9395
+    },
+    {
+      "model": "Random Forest",
+      "cv_rmse_log": 0.1428,
+      "cv_r2_log": 0.8744,
+      "test_mae": 14328.8064,
+      "test_rmse": 23254.5852,
+      "test_r2": 0.9239
+    },
+    {
+      "model": "Polynomial (deg 2) + Ridge",
+      "cv_rmse_log": 0.1256,
+      "cv_r2_log": 0.9027,
+      "test_mae": 12800.1127,
+      "test_rmse": 27028.5639,
+      "test_r2": 0.8972
+    },
+    {
+      "model": "Decision Tree",
+      "cv_rmse_log": 0.1994,
+      "cv_r2_log": 0.7549,
+      "test_mae": 21068.5769,
+      "test_rmse": 30977.7425,
+      "test_r2": 0.865
+    }
+  ],
+  "tuned_params": {
+    "Gradient Boosting": {
+      "params": {
+        "reg__learning_rate": 0.1,
+        "reg__max_depth": 3,
+        "reg__n_estimators": 200
+      },
+      "cv_rmse_log": 0.12616569654696932
+    },
+    "Ridge": {
+      "params": {
+        "reg__alpha": 100.0
+      },
+      "cv_rmse_log": 0.12216175345538818
+    }
+  },
+  "dropped_large_houses": 5
+}
